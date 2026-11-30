@@ -10,10 +10,8 @@
   display: flex;
   flex-direction: column;
   background-color: $color-bg;
-  border-radius: 12px;
-  overflow: hidden;
   text-decoration: none;
-  transition: transform 0.3s;
+  @include neon-arch($arched: false);
 
   @include tablet {
     min-width: 350px;
