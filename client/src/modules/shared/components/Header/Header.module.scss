@@ -74,6 +74,7 @@
 
     .nav {
       display: none;
+      margin-right: 4px;
 
       @include tablet {
         display: flex;
@@ -152,8 +153,7 @@
       img {
         width: 18px;
         height: 18px;
-        filter: brightness(0) saturate(100%) invert(58%) sepia(89%) saturate(500%) hue-rotate(5deg)
-          brightness(103%);
+        filter: brightness(0) saturate(100%) invert(58%) sepia(89%) saturate(500%) hue-rotate(5deg) brightness(103%);
 
         @include desktop {
           width: 20px;
@@ -209,8 +209,7 @@
     img {
       width: 18px;
       height: 18px;
-      filter: brightness(0) saturate(100%) invert(58%) sepia(89%) saturate(500%) hue-rotate(5deg)
-        brightness(103%);
+      filter: brightness(0) saturate(100%) invert(58%) sepia(89%) saturate(500%) hue-rotate(5deg) brightness(103%);
     }
 
     @include tablet {
@@ -228,11 +227,10 @@
     color: $color-text-accent;
     cursor: pointer;
     align-items: center;
-    gap: 6px;
     padding: 0 16px;
     margin-right: 5px;
     margin-left: auto;
-    padding-left: 22px; // місце для іконки
+    padding-left: 23px;
 
     &:hover {
       color: $color-text-hover;
@@ -246,28 +244,31 @@
       left: -5px;
       top: 50%;
       transform: translateY(-50%);
-      filter: brightness(0) saturate(100%) invert(58%) sepia(89%) saturate(500%) hue-rotate(5deg)
-        brightness(103%);
+      filter: brightness(0) saturate(100%) invert(58%) sepia(89%) saturate(500%) hue-rotate(5deg) brightness(103%);
     }
 
     .locationInfo {
       display: flex;
       flex-direction: column;
-      line-height: 1.3;
+
     }
 
     .locationCity {
       @include font-body(10px);
       text-transform: uppercase;
+      line-height: 1.3;
+
 
       @include desktop {
-        @include font-body;
+        @include font-body(14px);
+        line-height: 1.3;
       }
     }
 
     .locationAddress {
       @include font-small(11px);
       color: $color-text-muted;
+      line-height: 1.3;
 
       &:hover {
         color: $color-text-hover;
@@ -275,6 +276,7 @@
 
       @include desktop {
         @include font-small;
+        line-height: 1.3;
       }
     }
 

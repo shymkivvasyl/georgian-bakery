@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 const slides = [
   {
-    img: '/images/banner/banner-1.webp',
+    img: '/images/banner/banner-5.webp',
     title: 'Свіжа випічка щодня',
     subtitle: ['Хачапурі, піца, слойки —', 'прямо з печі'],
     btn: { label: 'До Меню', link: '/menu' },
@@ -16,17 +16,19 @@ const slides = [
     btn: { label: 'Солодке', link: '/menu?group=солодке' },
   },
   {
-    img: '/images/banner/banner-4.webp',
+    img: '/images/banner/banner-6.webp',
     title: ' -50% знижки',
     subtitle: ['На випічку,', 'яка залишилась зі вчорашнього дня'],
     btn: { label: 'До Меню', link: '/menu' },
   },
+   /* Temporarily hidden: Glovo is not ready yet
   {
     img: '/images/banner/banner-3.webp',
     title: 'Скоро в Glovo ',
     subtitle: ['Доставка вже на підході —', 'слідкуйте за новинами'],
     btn: { label: 'Бета', link: '#' },
   },
+  */
 ];
 
 export const BannerSlider = () => {
@@ -54,7 +56,7 @@ export const BannerSlider = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       goToSlide(currentSlide === slides.length - 1 ? 0 : currentSlide + 1, 'next');
-    }, 5000);
+    }, 4000);
     return () => clearInterval(interval);
   }, [currentSlide]);
 

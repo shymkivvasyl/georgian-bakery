@@ -4,10 +4,7 @@
 
   .banner {
     width: 100%;
-
-    @include tablet {
-      margin-bottom: 24px;
-    }
+    
   }
 
   .sectionTitle {

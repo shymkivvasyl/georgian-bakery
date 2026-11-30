@@ -30,7 +30,7 @@
     margin-bottom: 26px;
 
     .title {
-      @include font-h2;
+      @include font-decorative;
 
       color: $color-text;
     }
@@ -59,6 +59,8 @@
     display: flex;
     overflow-x: auto;
     scrollbar-width: none;
+    padding: 18px 8px;
+
 
     &::-webkit-scrollbar {
       display: none;

@@ -65,7 +65,7 @@ export const MenuPage = () => {
         path="/menu"
       />
 
-      <h1 className={styles.title}>Меню</h1>
+      <h1 className="visually-hidden">Меню</h1>
 
       <div className={styles.controls}>
         <div className={styles.searchWrapper}>
