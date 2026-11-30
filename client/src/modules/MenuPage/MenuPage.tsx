@@ -54,16 +54,32 @@ export const MenuPage = () => {
       });
   }, [products, selectedLocation, locations, activeGroup, search, sortBy]);
 
-  if (isLoading) return <Loader />;
-  if (isError) return <ErrorMessage />;
+  const pageMeta = (
+    <PageMeta
+      title="Меню"
+      description="Меню грузинської випічки з цінами: хачапурі по-аджарськи, мегрулі, піца, слойки, соуси та напої."
+      path="/menu"
+    />
+  );
+
+  if (isLoading)
+    return (
+      <>
+        {pageMeta}
+        <Loader />
+      </>
+    );
+  if (isError)
+    return (
+      <>
+        {pageMeta}
+        <ErrorMessage />
+      </>
+    );
 
   return (
     <div className={styles.page}>
-      <PageMeta
-        title="Меню"
-        description="Меню грузинської випічки з цінами: хачапурі по-аджарськи, мегрулі, піца, слойки, соуси та напої."
-        path="/menu"
-      />
+      {pageMeta}
 
       <h1 className="visually-hidden">Меню</h1>
 

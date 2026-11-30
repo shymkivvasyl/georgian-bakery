@@ -45,21 +45,31 @@ export const HomePage = () => {
       .slice(0, 5);
   }, [products]);
 
-  if (isError) return <ErrorMessage />;
+  const pageMeta = (
+    <PageMeta
+      title="Грузинська Випічка — хачапурі, піца та слойки"
+      description="Свіжа грузинська випічка щодня: хачапурі по-аджарськи, мегрулі, піца, слойки та напої. Багато точок по Україні — замовляйте на самовивіз."
+      path="/"
+    />
+  );
+
+  if (isError)
+    return (
+      <>
+        {pageMeta}
+        <ErrorMessage />
+      </>
+    );
 
   return (
     <div className={styles.page}>
-      <PageMeta
-        title="Грузинська Випічка — хачапурі, піца та слойки"
-        description="Свіжа грузинська випічка щодня: хачапурі, піца, слойки та напої. 56 точок по Україні — оберіть найближчу."
-        path="/"
-      />
+      {pageMeta}
 
       {/* Банер */}
       <section className={styles.banner}>
         <BannerSlider />
       </section>
-      
+
       {/* Main page heading (h1): brand name + what we sell */}
       <section className={styles.intro}>
         <h1 className={styles.introTitle}>
@@ -67,7 +77,6 @@ export const HomePage = () => {
           <span className={styles.introSubtitle}>Хачапурі, піца та слойки — свіжі щодня</span>
         </h1>
       </section>
-
 
       {/* Про нас */}
       <section className={styles.about}>
