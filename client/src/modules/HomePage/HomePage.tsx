@@ -12,6 +12,8 @@ import { ErrorMessage } from '../shared/components/ErrorMessage';
 
 const CATEGORY_IMAGES: Record<string, string> = {
   основне: '/images/categories/osnovne.webp',
+  солодке: '/images/categories/solodke.webp',
+  супи: '/images/categories/supy.webp',
   напої: '/images/categories/napoi.webp',
   додатки: '/images/categories/dodatky.webp',
 };
