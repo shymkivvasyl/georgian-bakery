@@ -55,7 +55,6 @@
           transition: clip-path 3s ease 0.3s;
           clip-path: inset(0 0 0 0);
         }
-
       }
 
       img {
@@ -71,7 +70,7 @@
         transition: transform 6s ease-out;
       }
 
-      .overlay>*:not(.slideTitle) {
+      .overlay > *:not(.slideTitle) {
         opacity: 0;
         transform: translateY(16px);
         transition:
@@ -79,21 +78,20 @@
           transform 0.3s ease;
       }
 
-      &.active .overlay>*:not(.slideTitle) { 
+      &.active .overlay > *:not(.slideTitle) {
         opacity: 1;
         transform: translateY(0);
-        transition: clip-path 1.2s ease 0.3s; 
+        transition: clip-path 1.2s ease 0.3s;
         transition:
           opacity 0.6s ease,
           transform 0.6s ease;
       }
 
-
-      &.active .overlay>*:nth-child(2) {
+      &.active .overlay > *:nth-child(2) {
         transition-delay: 0.55s;
       }
 
-      &.active .overlay>*:nth-child(3) {
+      &.active .overlay > *:nth-child(3) {
         transition-delay: 0.7s;
       }
 
@@ -249,8 +247,8 @@
 
     img,
     &.active img,
-    .overlay>*,
-    &.active .overlay>* {
+    .overlay > *,
+    &.active .overlay > * {
       transform: none;
       transition: none;
     }

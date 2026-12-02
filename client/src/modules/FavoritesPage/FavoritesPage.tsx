@@ -1,30 +1,29 @@
 import { useFavorites } from '@/hooks/useFavorites';
-import { ProductCard } from '../shared/components/ProductCard/ProductCard';
+import { ProductCard } from '../shared/components/ProductCard';
+import { PageMeta } from '../shared/components/PageMeta/PageMeta';
+import { Loader } from '../shared/components/Loader/Loader';
+import { EmptyState } from '../shared/components/EmptyState';
 import styles from './FavoritesPage.module.scss';
-import { Link } from 'react-router-dom';
-import { ErrorMessage } from '../shared/components/ErrorMessage';
-import { PageMeta } from '../shared/components/PageMeta/PageMeta.tsx';
 
-export const FavoritesPage = () => {
-  const { favoritesItems } = useFavorites();
+// The page: things that are always there
+export const FavoritesPage = () => (
+  <>
+    <PageMeta title="Улюблене" description="Ваші улюблені товари." path="/favorites" noindex />
+    <FavoritesContent />
+  </>
+);
 
-  if (favoritesItems.length === 0) {
-    return (
-      <>
-        <PageMeta title="Улюблене" description="Ваші улюблені товари." path="/favorites" noindex />
-        <ErrorMessage message="Улюблених немає" />
-        <div className={styles.empty}>
-          <Link to="/menu" className={styles.emptyLink}>
-            Перейти до меню
-          </Link>
-        </div>
-      </>
-    );
-  }
+// The content: one return for each state
+const FavoritesContent = () => {
+  const { favoritesItems, isLoading } = useFavorites();
+
+  // First: the menu is not loaded yet, so there is nothing to build favorites from
+  if (isLoading) return <Loader />;
+
+  if (favoritesItems.length === 0) return <EmptyState message="Улюблених немає" />;
 
   return (
     <div className={styles.page}>
-      <PageMeta title="Улюблене" description="Ваші улюблені товари." path="/favorites" noindex />
       <h1 className={styles.title}>Улюблені</h1>
       <div className={styles.grid}>
         {favoritesItems.map((product) => (

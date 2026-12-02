@@ -21,7 +21,7 @@ const slides = [
     subtitle: ['На випічку,', 'яка залишилась зі вчорашнього дня'],
     btn: { label: 'До Меню', link: '/menu' },
   },
-   /* Temporarily hidden: Glovo is not ready yet
+  /* Temporarily hidden: Glovo is not ready yet
   {
     img: '/images/banner/banner-3.webp',
     title: 'Скоро в Glovo ',

@@ -1,15 +1,23 @@
 import { useCart } from '@/hooks/useCart';
 import styles from './CartPage.module.scss';
-import { Link } from 'react-router-dom';
 import { CartProduct } from '../shared/components/CartProduct/CartProduct';
 import { useState } from 'react';
 import { OrderModal } from '../shared/components/OrderModal/OrderModal';
-import { ErrorMessage } from '../shared/components/ErrorMessage';
 import { getItemKey, getItemPrice } from '@/utils/cart';
-import { PageMeta } from '../shared/components/PageMeta/PageMeta.tsx';
+import { PageMeta } from '../shared/components/PageMeta/PageMeta';
 import { Loader } from '../shared/components/Loader/Loader';
+import { EmptyState } from '../shared/components/EmptyState';
 
-export const CartPage = () => {
+// The page: things that are always there
+export const CartPage = () => (
+  <>
+    <PageMeta title="Кошик" description="Ваш кошик замовлення." path="/cart" noindex />
+    <CartContent />
+  </>
+);
+
+// The content: one return for each state
+const CartContent = () => {
   const { cartItems, clearCart, isLoading } = useCart();
   const [isOrderOpen, setIsOrderOpen] = useState(false);
 
@@ -21,23 +29,11 @@ export const CartPage = () => {
     return <Loader />;
   }
 
-  if (cartItems.length === 0 && !isOrderOpen) {
-    return (
-      <>
-        <PageMeta title="Кошик" description="Ваш кошик замовлення." path="/cart" noindex />
-        <ErrorMessage message="Кошик порожній" />
-        <div className={styles.empty}>
-          <Link to="/menu" className={styles.emptyLink}>
-            Перейти до меню
-          </Link>
-        </div>
-      </>
-    );
-  }
+  // Keep the modal open after the order is sent (the cart is cleared then)
+  if (cartItems.length === 0 && !isOrderOpen) return <EmptyState message="Кошик порожній" />;
 
   return (
     <div className={styles.page}>
-      <PageMeta title="Кошик" description="Ваш кошик замовлення." path="/cart" noindex />
       <h1 className={styles.title}>Кошик</h1>
 
       <div className={styles.layout}>
