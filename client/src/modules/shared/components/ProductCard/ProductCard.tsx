@@ -18,10 +18,10 @@ export const ProductCard = ({ product }: Props) => {
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);
 
   const { isInCart, addToCart, removeFromCart } = useCart();
-  const { favoritesItems, addToFavorites, removeFromFavorites } = useFavorites();
+  const { isInFavorites, addToFavorites, removeFromFavorites } = useFavorites();
 
   // Old saved favorites may have no "variants" field
-  const availableVariants = (product.variants ?? []).filter((v) => v.available);
+  const availableVariants = product.variants.filter((v) => v.available);
   const hasVariants = availableVariants.length > 0;
 
   // First available variant is chosen by default
@@ -31,8 +31,8 @@ export const ProductCard = ({ product }: Props) => {
   const price = selectedVariant?.price ?? product.price;
   const cartId = { productId: product.id, variantId: selectedVariant?.id ?? null };
   // Is this product (with the chosen variant) already in the cart?
-  const isAdded = isInCart(cartId);
-  const isInFavorites = favoritesItems.some((item) => item.id === product.id);
+  const isAddedToCart = isInCart(cartId);
+  const isAddedToFavorites = isInFavorites(product.id);
 
   function handleAddToCart() {
     if (selectedLocation === null) {
@@ -85,7 +85,7 @@ export const ProductCard = ({ product }: Props) => {
         <span className={styles.price}>{price} ₴</span>
 
         <div className={styles.buttons}>
-          {isInFavorites ? (
+          {isAddedToFavorites ? (
             <button className={styles.addedToFav} onClick={() => removeFromFavorites(product.id)}>
               <img src="/images/Icons/Favourites_Filled_(Heart_Like).svg" alt="в улюблених" />
             </button>
@@ -94,7 +94,7 @@ export const ProductCard = ({ product }: Props) => {
               <img src="/images/Icons/Favourites_(Heart_Like).svg" alt="додати в улюблені" />
             </button>
           )}
-          {isAdded ? (
+          {isAddedToCart ? (
             <button className={styles.addedToCart} onClick={() => removeFromCart(cartId)}>
               Додано ✓
             </button>
