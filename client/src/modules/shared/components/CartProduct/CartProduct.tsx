@@ -3,7 +3,7 @@ import styles from './CartProduct.module.scss';
 import type { CartItem } from '@/types';
 import { useCart } from '@/hooks/useCart';
 import { getItemPrice } from '@/utils/cart';
-import { getOptimizedImage } from '@/utils/image.ts';
+import { getOptimizedImage } from '@/utils/image';
 
 type Props = {
   item: CartItem;

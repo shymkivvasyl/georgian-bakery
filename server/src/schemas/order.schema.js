@@ -23,3 +23,4 @@ export const orderSchema = z.object({
   // Optional note from the client
   comment: z.string().optional(),
 });
+

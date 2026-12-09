@@ -20,7 +20,6 @@ export const ProductCard = ({ product }: Props) => {
   const { isInCart, addToCart, removeFromCart } = useCart();
   const { isInFavorites, addToFavorites, removeFromFavorites } = useFavorites();
 
-  // Old saved favorites may have no "variants" field
   const availableVariants = product.variants.filter((v) => v.available);
   const hasVariants = availableVariants.length > 0;
 

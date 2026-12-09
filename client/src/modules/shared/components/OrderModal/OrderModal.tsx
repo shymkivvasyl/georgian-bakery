@@ -7,6 +7,8 @@ import { Dropdown } from '../Dropdown';
 import styles from './OrderModal.module.scss';
 import { useSelectedLocation } from '@/hooks/useSelectedLocation';
 import { getItemPrice } from '@/utils/cart';
+import type { NewOrder } from '@/types';
+import { createOrder } from '@/utils';
 
 type Props = {
   onClose: () => void;
@@ -70,31 +72,62 @@ export const OrderModal = ({ onClose }: Props) => {
     }
 
     const phoneDigits = phone.replace(/\D/g, '');
-
     // Full Ukrainian number has 12 digits (38 + 10)
     if (phoneDigits.length !== 12) {
       setError('Введіть повний номер телефону');
       return;
     }
 
-    if (selectedLocation) {
-      const unavailableItems = cartItems.filter(
-        (item) => !selectedLocation.availableProducts.includes(item.product.id),
-      );
-
-      if (unavailableItems.length > 0) {
-        const names = unavailableItems.map((item) => item.product.name).join(', ');
-        setError(
-          `Немає в наявності на цій точці: ${names}. Оберіть іншу точку або видаліть товар з кошика.`,
-        );
-        return;
-      }
+    if (!selectedLocation) {
+      setError('Локацію не вибрано. Оберіть локацію самовивозу зі списку.');
+      return;
     }
+
+    const unavailableItems = cartItems.filter(
+      (item) => !selectedLocation.availableProducts.includes(item.product.id),
+    );
+
+    if (unavailableItems.length > 0) {
+      const names = unavailableItems.map((item) => item.product.name).join(', ');
+      setError(
+        `Немає в наявності на цій точці: ${names}. Оберіть іншу точку або видаліть товар з кошика.`,
+      );
+      return;
+    }
+
+    // "9:15" → ["9", "15"] → [9, 15]
+    const [pickupHour, pickupMinute] = time.split(':').map(Number);
+
+    // Today, at the chosen time
+    const pickupAt = new Date();
+    pickupAt.setHours(pickupHour, pickupMinute, 0, 0);
+    const now = new Date();
+    // Time already passed today → pickup tomorrow
+    if (pickupAt < now) {
+      pickupAt.setDate(pickupAt.getDate() + 1);
+    }
+
+    const newOrder: NewOrder = {
+      locationId: selectedLocation.id,
+      pickupAt,
+      customer: {
+        name,
+        phone,
+      },
+      items: cartItems.map((item) => ({
+        productId: item.product.id,
+        variantId: item.variant?.id,
+        quantity: item.quantity,
+      })),
+      comment,
+    };
+
 
     setIsSending(true);
     setError('');
 
     try {
+      await createOrder(newOrder);
       await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { PageMeta } from '../shared/components/PageMeta/PageMeta.tsx';
+import { PageMeta } from '../shared/components/PageMeta/PageMeta';
 import styles from './NotFoundPage.module.scss';
 
 export const NotFoundPage = () => {

@@ -8,7 +8,7 @@ import { ErrorMessage } from '../shared/components/ErrorMessage';
 import { useSelectedLocation } from '@/hooks/useSelectedLocation';
 import { useLocationsContext } from '@/hooks/useLocationsContext';
 import { useProducts } from '@/hooks/useProducts';
-import { PageMeta } from '../shared/components/PageMeta/PageMeta.tsx';
+import { PageMeta } from '../shared/components/PageMeta/PageMeta';
 
 type SortBy = 'default' | 'price_asc' | 'price_desc' | 'popularity';
 
