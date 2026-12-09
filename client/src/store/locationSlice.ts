@@ -1,4 +1,4 @@
-import { readFromLocalStorage } from '@/utils/storage.ts';
+import { readFromLocalStorage } from '@/utils/storage';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 const loadLocation = (): number | null => {

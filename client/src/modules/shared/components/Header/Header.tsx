@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { MobileMenu } from '../MobileMenu';
 import { useSelectedLocation } from '@/hooks/useSelectedLocation';
 import { useLocationsContext } from '@/hooks/useLocationsContext';
-import { LocationsModal } from '../LocationsModal/LocationsModal.tsx';
+import { LocationsModal } from '../LocationsModal/LocationsModal';
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
