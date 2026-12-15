@@ -9,6 +9,8 @@ import { useSelectedLocation } from '@/hooks/useSelectedLocation';
 import { getItemPrice } from '@/utils/cart';
 import type { NewOrder } from '@/types';
 import { createOrder } from '@/utils';
+import { getPickupSlots } from '@/utils/order';
+import { useSessionStorage } from '@/hooks/useSessionStorage';
 
 type Props = {
   onClose: () => void;
@@ -20,16 +22,19 @@ export const OrderModal = ({ onClose }: Props) => {
 
   const initialLocation = locations.find((loc) => loc.id === selectedLocationId);
   const { cartItems, clearCart } = useCart();
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('+38');
-  const [comment, setComment] = useState('');
-  const [time, setTime] = useState('');
-  const [location, setLocation] = useState(
+  // Saved in sessionStorage: the form keeps them after closing or reloading (while the tab is open)
+  const [name, setName] = useSessionStorage('order-name', '');
+  const [phone, setPhone] = useSessionStorage('order-phone', '+38');
+  const [comment, setComment] = useSessionStorage('order-comment', '');
+  const [location, setLocation] = useSessionStorage(
+    'order-location',
     initialLocation ? `${initialLocation.city} — ${initialLocation.address}` : '',
   );
+  const [time, setTime] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState('');
+  const [pickupSlots, setPickupSlots] = useState(() => getPickupSlots(new Date()));
 
   const formatPhone = (val: string) => {
     const digits = val.replace(/\D/g, '').slice(2);
@@ -50,10 +55,10 @@ export const OrderModal = ({ onClose }: Props) => {
 
   const total = cartItems.reduce((sum, item) => sum + getItemPrice(item) * item.quantity, 0);
 
-  const timeOptions = Array.from({ length: 15 }, (_, i) => {
-    const hour = 7 + i;
-    return { value: `${hour}:00`, label: `${hour}:00` };
-  });
+  const timeOptions = pickupSlots.map((item) => ({
+    value: item,
+    label: item,
+  }));
 
   const orderItems = cartItems
     .map((item) => {
@@ -83,6 +88,17 @@ export const OrderModal = ({ onClose }: Props) => {
       return;
     }
 
+    // The chosen time could pass while the form was open → check it again now
+    const freshSlots = getPickupSlots(new Date());
+
+    if (!freshSlots.includes(time)) {
+      setError('Цей час вже недоступний. Оберіть інший.');
+      setPickupSlots(freshSlots);
+      setTime('');
+
+      return;
+    }
+
     const unavailableItems = cartItems.filter(
       (item) => !selectedLocation.availableProducts.includes(item.product.id),
     );
@@ -101,11 +117,6 @@ export const OrderModal = ({ onClose }: Props) => {
     // Today, at the chosen time
     const pickupAt = new Date();
     pickupAt.setHours(pickupHour, pickupMinute, 0, 0);
-    const now = new Date();
-    // Time already passed today → pickup tomorrow
-    if (pickupAt < now) {
-      pickupAt.setDate(pickupAt.getDate() + 1);
-    }
 
     const newOrder: NewOrder = {
       locationId: selectedLocation.id,
@@ -121,7 +132,6 @@ export const OrderModal = ({ onClose }: Props) => {
       })),
       comment,
     };
-
 
     setIsSending(true);
     setError('');
@@ -146,6 +156,8 @@ export const OrderModal = ({ onClose }: Props) => {
 
       setIsSent(true);
       clearCart();
+      // Name, phone and bakery stay for the next order, the comment does not
+      setComment('');
     } catch {
       setError('Помилка відправки. Спробуйте ще раз.');
     } finally {
