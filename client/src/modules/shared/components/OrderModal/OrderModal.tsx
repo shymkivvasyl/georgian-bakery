@@ -62,6 +62,8 @@ export const OrderModal = ({ onClose }: Props) => {
     label: item,
   }));
 
+  const isClosedToday = pickupSlots.length === 0;
+
   const orderItems = cartItems
     .map((item) => {
       const name = item.variant ? `${item.product.name} (${item.variant.name})` : item.product.name;
@@ -168,6 +170,108 @@ export const OrderModal = ({ onClose }: Props) => {
     }
   };
 
+  // What to show inside the window: success, "closed today" or the form
+  const renderContent = () => {
+    // Order is sent → thank you message
+    if (isSent) {
+      return (
+        <div className={styles.success}>
+          <h2 className={styles.title}>Замовлення прийнято! 🎉</h2>
+          <p className={styles.successText}>
+            Дякуємо за замовлення! Ми чекаємо на вас за обраною адресою.
+          </p>
+          <button className={styles.closeBtn} onClick={onClose}>
+            Закрити
+          </button>
+        </div>
+      );
+    }
+
+    // No pickup slots left today → don't show the form at all
+    if (isClosedToday) {
+      return (
+        <div className={styles.success}>
+          <h2 className={styles.title}>Сьогодні вже не приймаємо замовлення</h2>
+          <p className={styles.successText}>
+            Пекарні працюють з 7:00 до 21:00. Замовити можна завтра з 7:00.
+          </p>
+          <button className={styles.closeBtn} onClick={onClose}>
+            Закрити
+          </button>
+        </div>
+      );
+    }
+
+    // Otherwise → the order form
+    return (
+      <>
+        <h2 className={styles.title}>Оформлення замовлення</h2>
+
+        <div className={styles.form}>
+          <div className={styles.field}>
+            <label className={styles.label}>Ім'я *</label>
+            <input
+              className={styles.input}
+              autoComplete="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Ваше ім'я"
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label}>Телефон *</label>
+            <input
+              className={styles.input}
+              // Phone keyboard with numbers on mobile
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              value={phone}
+              onChange={(e) => {
+                const val = e.target.value;
+                if (!val.startsWith('+38')) return;
+                setPhone(formatPhone(val));
+              }}
+              placeholder="+38 (0__) ___ __ __"
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label}>Час замовлення *</label>
+            <Dropdown options={timeOptions} value={time} onChange={setTime} />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label}>Локація самовивозу *</label>
+            <Dropdown options={locationOptions} value={location} onChange={setLocation} />
+          </div>
+
+          <div className={styles.field}>
+            <label className={styles.label}>Коментар</label>
+            <textarea
+              className={styles.textarea}
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder="Побажання до замовлення..."
+              rows={3}
+            />
+          </div>
+
+          {error && <p className={styles.error}>{error}</p>}
+
+          <div className={styles.summary}>
+            <span className={styles.total}>Сума: {total} ₴</span>
+            <button className={styles.submitBtn} onClick={handleSubmit} disabled={isSending}>
+              {isSending ? 'Відправляємо...' : 'Замовити'}
+            </button>
+          </div>
+        </div>
+      </>
+    );
+  };
+
+  // The window is the same for all states: dark background, white box, close button
   return createPortal(
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
@@ -175,81 +279,7 @@ export const OrderModal = ({ onClose }: Props) => {
           <img src="/images/Icons/Close.svg" alt="close" />
         </button>
 
-        {isSent ? (
-          <div className={styles.success}>
-            <h2 className={styles.title}>Замовлення прийнято! 🎉</h2>
-            <p className={styles.successText}>
-              Дякуємо за замовлення! Ми чекаємо на вас за обраною адресою.
-            </p>
-            <button className={styles.closeBtn} onClick={onClose}>
-              Закрити
-            </button>
-          </div>
-        ) : (
-          <>
-            <h2 className={styles.title}>Оформлення замовлення</h2>
-
-            <div className={styles.form}>
-              <div className={styles.field}>
-                <label className={styles.label}>Ім'я *</label>
-                <input
-                  className={styles.input}
-                  autoComplete="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Ваше ім'я"
-                />
-              </div>
-
-              <div className={styles.field}>
-                <label className={styles.label}>Телефон *</label>
-                <input
-                  className={styles.input}
-                  // Phone keyboard with numbers on mobile
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  value={phone}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (!val.startsWith('+38')) return;
-                    setPhone(formatPhone(val));
-                  }}
-                  placeholder="+38 (0__) ___ __ __"
-                />
-              </div>
-              <div className={styles.field}>
-                <label className={styles.label}>Час замовлення *</label>
-                <Dropdown options={timeOptions} value={time} onChange={setTime} />
-              </div>
-
-              <div className={styles.field}>
-                <label className={styles.label}>Локація самовивозу *</label>
-                <Dropdown options={locationOptions} value={location} onChange={setLocation} />
-              </div>
-
-              <div className={styles.field}>
-                <label className={styles.label}>Коментар</label>
-                <textarea
-                  className={styles.textarea}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  placeholder="Побажання до замовлення..."
-                  rows={3}
-                />
-              </div>
-
-              {error && <p className={styles.error}>{error}</p>}
-
-              <div className={styles.summary}>
-                <span className={styles.total}>Сума: {total} ₴</span>
-                <button className={styles.submitBtn} onClick={handleSubmit} disabled={isSending}>
-                  {isSending ? 'Відправляємо...' : 'Замовити'}
-                </button>
-              </div>
-            </div>
-          </>
-        )}
+        {renderContent()}
       </div>
     </div>,
     document.body,
