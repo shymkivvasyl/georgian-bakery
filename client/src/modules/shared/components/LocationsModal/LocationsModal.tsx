@@ -11,10 +11,12 @@ type Props = {
   onClose: () => void;
 };
 
+// Window with all bakeries: search and choose one
 export const LocationsModal = ({ onClose }: Props) => {
   const { locations, isLoading, isError } = useLocationsContext();
   const { selectedLocation, setSelectedLocation } = useSelectedLocation();
 
+  // Save the chosen bakery and close the window
   const handleSelect = (id: number) => {
     setSelectedLocation(id);
     onClose();
@@ -24,6 +26,7 @@ export const LocationsModal = ({ onClose }: Props) => {
   const filteredLocations = searchLocations(locations, search);
 
   useEffect(() => {
+    // Close the window with the Escape key
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();

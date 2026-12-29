@@ -16,6 +16,7 @@ type Props = {
   onClose: () => void;
 };
 
+// Order form: name, phone, bakery, pickup time; sends the order
 export const OrderModal = ({ onClose }: Props) => {
   const { selectedLocation: selectedLocationId } = useSelectedLocation();
   const { locations } = useLocationsContext();
@@ -36,6 +37,7 @@ export const OrderModal = ({ onClose }: Props) => {
   const [error, setError] = useState('');
   const [pickupSlots, setPickupSlots] = useState(() => getPickupSlots(new Date()));
 
+  // Phone mask: '380671234567' → '+38 (067) 123 45 67'
   const formatPhone = (val: string) => {
     const digits = val.replace(/\D/g, '').slice(2);
     if (digits.length === 0) return '+38';
@@ -70,6 +72,7 @@ export const OrderModal = ({ onClose }: Props) => {
   const selectedLocation = locations.find((loc) => `${loc.city} — ${loc.address}` === location);
   const locationEmail = selectedLocation?.email || 'georgian.bakery.ua@gmail.com';
 
+  // Check the form, save the order on the server, then send an email to the bakery
   const handleSubmit = async () => {
     if (!name || !phone || !location || !time) {
       setError("Заповніть всі обов'язкові поля");

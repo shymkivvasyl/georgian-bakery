@@ -1,6 +1,7 @@
 import { readFromLocalStorage } from '@/utils/storage';
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
+// Read the chosen bakery id from localStorage (null if none)
 const loadLocation = (): number | null => {
   const items = readFromLocalStorage('selectedLocation');
   if (typeof items === 'number') {

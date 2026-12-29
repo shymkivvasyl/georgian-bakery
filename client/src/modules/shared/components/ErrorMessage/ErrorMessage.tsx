@@ -4,6 +4,7 @@ type Props = {
   message?: string;
 };
 
+// Picture + error text (default text if none is given)
 export const ErrorMessage = ({ message = 'Щось пішло не так. Спробуйте пізніше.' }: Props) => {
   return (
     <div className={styles.wrapper}>

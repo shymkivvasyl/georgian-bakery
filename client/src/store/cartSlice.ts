@@ -3,6 +3,7 @@ import type { CartItemId, StoredCartItem } from '@/types';
 import { isSameItem } from '@/utils/cart';
 import { readFromLocalStorage } from '@/utils/storage';
 
+// Read the cart from localStorage; keep only valid items
 const loadCart = (): StoredCartItem[] => {
   const items = readFromLocalStorage('cart');
 

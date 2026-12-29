@@ -31,6 +31,7 @@ const slides = [
   */
 ];
 
+// Banner on the home page: slides change by themselves, by dots or by swipe
 export const BannerSlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState<number | null>(null);
@@ -38,12 +39,14 @@ export const BannerSlider = () => {
   const [touchStartX, setTouchStartX] = useState(0);
   const [isSwipe, setIsSwipe] = useState(false);
 
+  // Show slide number index; dir = which way the animation goes
   const goToSlide = (index: number, dir: 'next' | 'prev' = 'next') => {
     setDirection(dir);
     setPrevSlide(currentSlide);
     setCurrentSlide(index);
   };
 
+  // CSS class for a slide: active one, the one that is leaving, or none
   const getImageClass = (index: number) => {
     if (index === currentSlide) return styles.active;
     if (index === prevSlide) {

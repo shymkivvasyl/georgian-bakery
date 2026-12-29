@@ -3,6 +3,7 @@ import styles from './Loader.module.scss';
 const CHEESE_PATH =
   'M28 50 C 26 42 36 36 44 38 C 48 34 58 34 62 38 C 70 36 76 44 72 50 C 76 56 70 64 62 62 C 58 66 48 66 44 62 C 36 64 26 58 28 50 Z';
 
+// Loading screen with the brand name
 export const Loader = () => {
   return (
     <div className={styles.wrapper} role="status" aria-label="Завантаження">

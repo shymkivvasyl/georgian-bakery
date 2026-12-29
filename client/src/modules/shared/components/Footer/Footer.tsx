@@ -3,6 +3,7 @@ import styles from './Footer.module.scss';
 import { useState } from 'react';
 import { LocationsModal } from '../LocationsModal/LocationsModal';
 
+// Site footer: logo, links, contacts, button with all bakeries
 export const Footer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 

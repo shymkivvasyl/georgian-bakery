@@ -2,6 +2,7 @@ import type { Locations, NewOrder, Product } from '@/types';
 
 const API_URL = import.meta.env.VITE_API_URL ?? '';
 
+// GET /api/menu: all products
 export const getMenu = async (): Promise<Product[]> => {
   const response = await fetch(`${API_URL}/api/menu`);
 
@@ -12,6 +13,7 @@ export const getMenu = async (): Promise<Product[]> => {
   return response.json();
 };
 
+// GET /api/locations: all bakeries
 export const getLocations = async (): Promise<Locations[]> => {
   const response = await fetch(`${API_URL}/api/locations`);
 
@@ -22,6 +24,7 @@ export const getLocations = async (): Promise<Locations[]> => {
   return response.json();
 };
 
+// POST /api/orders: save a new order; error if the server says no
 export const createOrder = async (newOrder: NewOrder) => {
   const response = await fetch(`${API_URL}/api/orders`, {
     method: 'POST',

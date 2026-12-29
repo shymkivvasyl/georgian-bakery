@@ -1,3 +1,4 @@
+// Read a value from localStorage; null if it is missing or broken
 export function readFromLocalStorage(key: string): unknown {
   try {
     const saved = localStorage.getItem(key);

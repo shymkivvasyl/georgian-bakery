@@ -9,6 +9,7 @@ type Props = {
   item: CartItem;
 };
 
+// One product row in the cart: photo, name, price, quantity buttons, delete
 export const CartProduct = ({ item }: Props) => {
   const { removeFromCart, changeQuantity } = useCart();
   const { product, variant, quantity } = item;

@@ -5,6 +5,7 @@ import { addToCart, removeFromCart, changeQuantity, clearCart } from '@/store/ca
 import type { CartItem, CartItemId, Product, Variant } from '@/types';
 import { isSameItem } from '@/utils/cart';
 
+// Cart: turns saved ids into full products from the menu and gives add / remove / change functions
 export const useCart = () => {
   const dispatch = useAppDispatch();
   const storedItems = useAppSelector((state) => state.cart);

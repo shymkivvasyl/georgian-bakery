@@ -2,6 +2,7 @@ import type { Product } from '@/types';
 import { getMenu } from '@/utils';
 import { useEffect, useState } from 'react';
 
+// Loads the menu from the server (with loading and error state)
 export const useMenu = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);

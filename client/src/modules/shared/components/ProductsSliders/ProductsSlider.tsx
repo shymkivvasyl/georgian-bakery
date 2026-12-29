@@ -8,11 +8,13 @@ type Props = {
   products: Product[];
 };
 
+// Horizontal list of product cards with arrow buttons
 export const ProductsSlider = ({ title, products }: Props) => {
   const sliderRef = useRef<HTMLDivElement>(null);
   const [isStart, setIsStart] = useState(true);
   const [isEnd, setIsEnd] = useState(false);
 
+  // Remember if the list is at the start or at the end (to hide arrows)
   const handleScroll = () => {
     const el = sliderRef.current;
     if (!el) return;
@@ -20,12 +22,14 @@ export const ProductsSlider = ({ title, products }: Props) => {
     setIsEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 10);
   };
 
+  // Scroll right by one card (card width + 16px gap)
   const handleNext = () => {
     const card = sliderRef.current?.querySelector(`.${styles.card}`) as HTMLElement;
     const cardWidth = card?.offsetWidth + 16;
     sliderRef.current?.scrollBy({ left: cardWidth });
   };
 
+  // Scroll left by one card
   const handlePrev = () => {
     const card = sliderRef.current?.querySelector(`.${styles.card}`) as HTMLElement;
     const cardWidth = card?.offsetWidth + 16;
