@@ -6,6 +6,7 @@ type Props = {
   message: string;
 };
 
+// Message for an empty page (cart, favorites) + link to the menu
 export const EmptyState = ({ message }: Props) => {
   return (
     <>

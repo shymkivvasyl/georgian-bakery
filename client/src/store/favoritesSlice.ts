@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { readFromLocalStorage } from '@/utils/storage';
 
+// Read favorites from localStorage; keep only ids
 const loadFavorites = (): number[] => {
   const items = readFromLocalStorage('favorites');
   if (!Array.isArray(items)) {

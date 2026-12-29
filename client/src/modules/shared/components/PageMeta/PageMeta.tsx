@@ -8,6 +8,7 @@ type Props = {
   noindex?: boolean;
 };
 
+// Page title, description and canonical link for Google
 export const PageMeta = ({ title, description, path, noindex = false }: Props) => {
   // Add brand to the end, but not twice (home title already has it)
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;

@@ -7,6 +7,7 @@ import { useLocationsContext } from '@/hooks/useLocationsContext';
 import { useState } from 'react';
 import { LocationsModal } from '../LocationsModal';
 
+// Menu for phones: links, chosen bakery, favorites and cart
 export const MobileMenu = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const { favoritesItems } = useFavorites();
   const { cartItems } = useCart();

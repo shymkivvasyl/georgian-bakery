@@ -5,6 +5,7 @@ type Props = {
   onClose: () => void;
 };
 
+// Small window that asks to choose a bakery
 export const LocationPrompt = ({ onSelect, onClose }: Props) => {
   return (
     <div className={styles.prompt} role="region" aria-label="Вибір пекарні">

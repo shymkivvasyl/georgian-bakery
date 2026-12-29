@@ -4,6 +4,7 @@ import { useProducts } from './useProducts';
 import { addToFavorites, removeFromFavorites, clearFavorites } from '@/store/favoritesSlice';
 import type { Product } from '@/types';
 
+// Favorites: turns saved ids into full products from the menu and gives add / remove functions
 export const useFavorites = () => {
   const dispatch = useAppDispatch();
   // Only ids are saved: [3, 12, 58]

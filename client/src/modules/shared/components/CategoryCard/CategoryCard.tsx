@@ -13,6 +13,7 @@ type Props = {
   cat: Category;
 };
 
+// Category card on the home page; click opens the menu with this group
 export const CategoryCard = ({ cat }: Props) => {
   const [hasError, setHasError] = useState(false);
 

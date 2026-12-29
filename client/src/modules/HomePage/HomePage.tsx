@@ -18,6 +18,7 @@ const CATEGORY_IMAGES: Record<string, string> = {
   додатки: '/images/categories/dodatky.webp',
 };
 
+// Home page: banner, categories, popular products and bakeries
 export const HomePage = () => {
   const { products, isLoading, isError } = useProducts();
   const {

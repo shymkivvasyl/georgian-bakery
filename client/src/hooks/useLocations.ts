@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getLocations } from '@/utils';
 import type { Locations } from '@/types/Locations';
 
+// Loads the list of bakeries from the server (with loading and error state)
 export const useLocations = () => {
   const [locations, setLocations] = useState<Locations[]>([]);
   const [isLoading, setIsLoading] = useState(true);

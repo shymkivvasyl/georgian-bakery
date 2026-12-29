@@ -9,6 +9,7 @@ import { useSelectedLocation } from '@/hooks/useSelectedLocation';
 import { useLocationsContext } from '@/hooks/useLocationsContext';
 import { LocationsModal } from '../LocationsModal/LocationsModal';
 
+// Site header: logo, links, chosen bakery, favorites and cart counters, mobile menu
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { cartItems } = useCart();

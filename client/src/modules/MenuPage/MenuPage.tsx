@@ -19,6 +19,7 @@ const sortOptions = [
   { value: 'popularity', label: 'Популярні' },
 ];
 
+// Menu page: products with search, filter by group and sorting
 export const MenuPage = () => {
   const { products, isLoading, isError } = useProducts();
   const { selectedLocation } = useSelectedLocation();

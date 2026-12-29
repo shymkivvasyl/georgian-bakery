@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { PageMeta } from '../shared/components/PageMeta/PageMeta';
 import styles from './NotFoundPage.module.scss';
 
+// 404 page: shown when the address does not exist
 export const NotFoundPage = () => {
   return (
     <div className={styles.page}>

@@ -3,10 +3,12 @@ import styles from './ScrollTopButton.module.scss';
 
 const SHOW_AFTER = 400;
 
+// Button 'up': shows after scrolling down and goes back to the top
 export const ScrollTopButton = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
+    // Show the button only after scrolling more than SHOW_AFTER px
     const handleScroll = () => {
       setIsVisible(window.scrollY > SHOW_AFTER);
     };
@@ -18,6 +20,7 @@ export const ScrollTopButton = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Smooth scroll to the top of the page
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

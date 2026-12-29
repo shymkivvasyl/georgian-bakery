@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from 'react';
 import { LocationsContext } from './locationsContext';
 import { useSelectedLocation } from '@/hooks/useSelectedLocation';
 
+// Loads bakeries once and shares them with the whole app; clears the saved bakery if it no longer exists
 export const LocationsProvider = ({ children }: { children: ReactNode }) => {
   const { locations, isLoading, isError } = useLocations();
   const { selectedLocation, setSelectedLocation } = useSelectedLocation();

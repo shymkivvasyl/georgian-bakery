@@ -31,6 +31,7 @@ const FavoritesPage = lazy(() =>
   })),
 );
 
+// Main component: page layout (header, pages, footer) and the bakery choice prompt
 export const App = () => {
   const { selectedLocation } = useSelectedLocation();
   const [isLocationModalOpen, setIsLocationModalOpen] = useState(false);

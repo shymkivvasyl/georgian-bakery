@@ -11,6 +11,7 @@ type Props = {
   product: Product;
 };
 
+// Product card: photo, name, price, variants, favorites and cart buttons
 export const ProductCard = ({ product }: Props) => {
   const [hasError, setHasError] = useState(!product.imageUrl);
   const { selectedLocation } = useSelectedLocation();
@@ -33,6 +34,7 @@ export const ProductCard = ({ product }: Props) => {
   const isAddedToCart = isInCart(cartId);
   const isAddedToFavorites = isInFavorites(product.id);
 
+  // Add to cart; if no bakery is chosen, ask to choose it first
   function handleAddToCart() {
     if (selectedLocation === null) {
       setIsLocationModalOpen(true);

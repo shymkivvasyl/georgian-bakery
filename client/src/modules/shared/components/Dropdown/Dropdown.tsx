@@ -13,12 +13,14 @@ type Props = {
   label?: string;
 };
 
+// Custom select: list of options that opens on click
 export const Dropdown = ({ options, value, onChange, label }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   // закриття при кліку поза дропдауном
   useEffect(() => {
+    // Close the list when the click was outside of it
     const handleClickOutside = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) {
         setIsOpen(false);
